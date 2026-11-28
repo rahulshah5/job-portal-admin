@@ -33,7 +33,12 @@ npm run typecheck   # nuxi typecheck (vue-tsc)
 npm run lint        # eslint
 npm run generate    # static SPA build (.output/public), deployable to any static host with an SPA fallback to index.html
 npm run build       # Node server build (.output/)
+npm run e2e         # Playwright end-to-end tests (see below)
 ```
+
+### End-to-end tests
+
+`npm run e2e` starts the API from `../backend` on port 8000 (it must be free) against a dedicated `job_portal_e2e` database, which it migrates and seeds fresh, and this app on port 3002. The seeders create the admin account `admin@e2e.test` (override with `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD`). Employer steps run against the API directly, so the public site does not need to be running. Run `npx playwright install chromium` once beforehand; set `E2E_SKIP_MIGRATE=1` to keep the existing e2e data.
 
 ## Layout
 
