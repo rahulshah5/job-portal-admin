@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/*
+ * Design system v4 (see .superpowers/design-shots/DESIGN-BRIEF.md).
+ * "Near-black for anything you act on, five greys for everything else."
+ * Palettes are wired to Nuxt UI's colour aliases in app.config.ts:
+ *   primary → ink, neutral → grey, success → pine, warning → ochre, error → brick, info → steel.
+ * Nuxt UI only reads shade 500 (light mode) of the semantic colours; shade 50 is the brief's tint.
+ */
+@theme static {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Public Sans is variable: the design uses only 400 and 550. */
+  --font-weight-medium: 550;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 550;
+
+  /* Ink — actions, active nav, progress. 500 = Ink, 600+ = Ink hover (#000). */
+  --color-ink-50: #f4f4f5;
+  --color-ink-100: #e8e8eb;
+  --color-ink-200: #d4d4d8;
+  --color-ink-300: #a1a1aa;
+  --color-ink-400: #3f3f46;
+  --color-ink-500: #111113;
+  --color-ink-600: #000000;
+  --color-ink-700: #000000;
+  --color-ink-800: #000000;
+  --color-ink-900: #000000;
+  --color-ink-950: #000000;
+
+  /* Grey — the neutral scale. Each brief token sits on the shade Nuxt UI reads it from. */
+  --color-grey-50: #fafafa;  /* page background  → --ui-bg-muted */
+  --color-grey-100: #f4f4f5; /* Fill             → --ui-bg-elevated */
+  --color-grey-200: #ededf0; /* Rule             → --ui-border, --ui-bg-accented */
+  --color-grey-300: #dcdce0; /* Border           → --ui-border-accented */
+  --color-grey-400: #a1a1aa; /* Muted            → --ui-text-dimmed */
+  --color-grey-500: #70707a; /* Text 3           → --ui-text-muted */
+  --color-grey-600: #52525b; /*                  → --ui-text-toned */
+  --color-grey-700: #3f3f46; /* Text 2           → --ui-text */
+  --color-grey-800: #1f1f23;
+  --color-grey-900: #111113; /* Text             → --ui-text-highlighted, --ui-bg-inverted */
+  --color-grey-950: #09090b;
+
+  /* Semantic — status only. 50 = tint, 500 = base. */
+  --color-pine-50: #f2f7f4;
+  --color-pine-100: #dde7e2;
+  --color-pine-200: #b9d3c6;
+  --color-pine-300: #84b59d;
+  --color-pine-400: #3f9a76;
+  --color-pine-500: #12805a;
+  --color-pine-600: #0e6a4a;
+  --color-pine-700: #0b553b;
+  --color-pine-800: #08402d;
+  --color-pine-900: #052b1e;
+  --color-pine-950: #031a12;
+
+  --color-ochre-50: #faf6ee;
+  --color-ochre-100: #eae3d6;
+  --color-ochre-200: #e0cfa8;
+  --color-ochre-300: #c9a964;
+  --color-ochre-400: #a8832f;
+  --color-ochre-500: #8a6516;
+  --color-ochre-600: #735412;
+  --color-ochre-700: #5c430e;
+  --color-ochre-800: #45320b;
+  --color-ochre-900: #2e2107;
+  --color-ochre-950: #1c1404;
+
+  --color-brick-50: #fcf2f0;
+  --color-brick-100: #eedfdc;
+  --color-brick-200: #e3bdb7;
+  --color-brick-300: #d08e85;
+  --color-brick-400: #bc5c50;
+  --color-brick-500: #a8342a;
+  --color-brick-600: #8c2b23;
+  --color-brick-700: #70231c;
+  --color-brick-800: #541a15;
+  --color-brick-900: #38110e;
+  --color-brick-950: #220a08;
+
+  --color-steel-50: #f3f5f8;
+  --color-steel-100: #e1e5eb;
+  --color-steel-200: #bfccdb;
+  --color-steel-300: #8fa7c1;
+  --color-steel-400: #5a80a8;
+  --color-steel-500: #2b5f8f;
+  --color-steel-600: #244f77;
+  --color-steel-700: #1d3f5f;
+  --color-steel-800: #152f47;
+  --color-steel-900: #0e1f2f;
+  --color-steel-950: #08131d;
+}
+
+/* Exact brief values for Nuxt UI's semantic tokens (the design is light-only). */
+:root {
+  --ui-radius: 0.25rem; /* rounded-md = 6px (controls), rounded-lg = 8px (cards) */
+
+  --ui-primary: #111113;
+  --ui-text-dimmed: #a1a1aa;
+  --ui-text-muted: #70707a;
+  --ui-text-toned: #52525b;
+  --ui-text: #3f3f46;
+  --ui-text-highlighted: #111113;
+  --ui-text-inverted: #ffffff;
+  --ui-bg: #ffffff;
+  --ui-bg-muted: #fafafa;
+  --ui-bg-elevated: #f4f4f5;
+  --ui-bg-accented: #ededf0;
+  --ui-bg-inverted: #111113;
+  --ui-border: #ededf0;
+  --ui-border-muted: #ededf0;
+  --ui-border-accented: #dcdce0;
+  --ui-border-inverted: #111113;
+
+  --ui-success: #12805a;
+  --ui-warning: #8a6516;
+  --ui-error: #a8342a;
+  --ui-info: #2b5f8f;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ui-text);
+  /* Page background is #FAFAFA; cards (bg-default) stay white. */
+  background-color: var(--ui-bg-muted);
+}
+
+/*
+ * Focus ring: 3px ink outline, 2px offset, on anything you act on. Text fields keep their own
+ * treatment (ink border + soft outline, see app.config.ts) and menu/list items keep the highlight.
+ */
+:is(a, button, summary, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="combobox"]:not(input)):focus-visible {
+  outline-style: solid;
+  outline-width: 3px;
+  outline-color: var(--ui-primary);
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  /* 48px for anything that submits (compact sm/xs buttons opt out via .ui-btn-compact from the theme). */
+  button[type="submit"]:not(.ui-btn-compact) {
+    min-height: 3rem;
+  }
+}
+
+/* Typography scale — reusable helpers for page work (Public Sans, weights 400 / 550). */
+@layer components {
+  .text-display {
+    font-size: 31px;
+    line-height: 1.2;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    color: var(--ui-text-highlighted);
+  }
+  .text-h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 550;
+    letter-spacing: -0.015em;
+    color: var(--ui-text-highlighted);
+  }
+  .text-h2 {
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 550;
+    color: var(--ui-text-highlighted);
+  }
+  .text-h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 550;
+    color: var(--ui-text-highlighted);
+  }
+  .text-body {
+    font-size: 15.5px;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 14.5px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .text-label {
+    font-size: 13.5px;
+    line-height: 1.4;
+    font-weight: 550;
+  }
+  .text-caption {
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--ui-text-muted);
+  }
+  .text-overline {
+    font-size: 12.5px;
+    line-height: 1.4;
+    font-weight: 550;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ui-text-muted);
+  }
+  /* Job meta: plain text items separated by 14px gaps (no pills). */
+  .text-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ui-text-muted);
+  }
+}
+
+/*
+ * Rich text from the API (SafeHtml). There is no typography plugin, so `.prose` gets the v4 body
+ * treatment here: Body 15.5px/1.65 in Text 2, spaced paragraphs, bulleted lists, ink links.
+ */
+@layer components {
+  .prose {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ui-text);
+    overflow-wrap: anywhere;
+  }
+  .prose > * + * {
+    margin-top: 0.75em;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 22px;
+    display: grid;
+    gap: 8px;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li::marker {
+    color: var(--ui-text-muted);
+  }
+  .prose a {
+    color: var(--ui-text-highlighted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose strong,
+  .prose b {
+    font-weight: 550;
+    color: var(--ui-text-highlighted);
+  }
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    font-size: 16px;
+    font-weight: 550;
+    color: var(--ui-text-highlighted);
+  }
+  .prose blockquote {
+    border-left: 2px solid var(--ui-border-accented);
+    padding-left: 14px;
+    color: var(--ui-text-toned);
+  }
+}
+
+/*
+ * Safe areas (viewport-fit=cover in nuxt.config.ts). Bottom insets are handled where they matter: the candidate
+ * tab bar and the mobile Apply bar pad by env(safe-area-inset-bottom) themselves. Left/right are padded
+ * everywhere (non-zero only beside a landscape notch); the top only inside the native app, where the WebView
+ * can extend under the status bar / notch.
+ */
+@layer base {
+  html {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  html.native {
+    padding-top: env(safe-area-inset-top);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  /* Sticky headers stick at viewport top: keep a solid strip over the inset so content never shows under the notch. */
+  html.native body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: env(safe-area-inset-top);
+    background: var(--ui-bg);
+    z-index: 60;
+    pointer-events: none;
+  }
+  html.native header.sticky {
+    top: env(safe-area-inset-top);
+  }
+}
