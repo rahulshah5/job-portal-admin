@@ -37,7 +37,7 @@ async function confirm() {
 
 <template>
   <UModal v-model:open="open" :title="title" :description="description ?? 'Please confirm this action.'">
-    <template #body>
+    <template v-if="$slots.default || $slots['error-actions'] || error" #body>
       <slot />
       <UAlert v-if="error" color="error" variant="subtle" icon="i-lucide-circle-alert" :description="error" role="alert" :class="{ 'mt-4': $slots.default }" />
       <slot name="error-actions" :error="error" />
