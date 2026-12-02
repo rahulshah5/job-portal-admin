@@ -168,6 +168,18 @@ const verifyBlocked = computed(() => {
         </section>
 
         <section>
+          <h3 class="text-h3 mb-2">Team</h3>
+          <ul v-if="company.team?.length" class="space-y-1 text-sm">
+            <li v-for="m in company.team" :key="m.id">
+              {{ m.name }} · <span class="break-all">{{ m.email }}</span>
+              <span class="text-[13px] text-muted"> · recruiter, {{ humanize(m.status).toLowerCase() }}</span>
+            </li>
+          </ul>
+          <p v-else class="text-sm text-muted">No recruiters besides the owner.</p>
+          <p v-if="company.pending_invitations" class="mt-1 text-[13px] text-muted">{{ company.pending_invitations }} pending {{ company.pending_invitations === 1 ? 'invitation' : 'invitations' }}</p>
+        </section>
+
+        <section>
           <h3 class="text-h3 mb-2">Documents</h3>
           <ul v-if="company.documents?.length" class="divide-y divide-default rounded-lg border border-default">
             <li v-for="doc in company.documents" :key="doc.id" class="flex flex-wrap items-center gap-2 p-3">

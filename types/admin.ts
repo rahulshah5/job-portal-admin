@@ -48,6 +48,9 @@ export interface AdminCompany {
   documents?: CompanyDocument[]
   applications_count?: number
   recent_activity?: Array<{ id: number; action: string; admin: { id: number; name: string } | null; reason: string | null; created_at: string | null }>
+  /** Invited recruiters (the owner is listed separately). */
+  team?: Array<{ id: number; name: string; email: string; status: string }>
+  pending_invitations?: number
 }
 
 export interface AdminJob {
