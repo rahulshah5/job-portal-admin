@@ -1,5 +1,14 @@
 // Admin console: a client-rendered SPA behind a login, served on its own origin (e.g. admin.example.com).
 // It talks to the same Laravel API as the public site (../backend), using only /auth/* and /admin/* endpoints.
+// Baseline security headers (HSTS is set by Nginx, which terminates HTTPS).
+const securityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': "frame-ancestors 'none'",
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   // Same classic layout as the web app: layouts/, pages/, components/ at the repository root.
@@ -21,6 +30,7 @@ export default defineNuxtConfig({
     },
   },
   typescript: { strict: true },
+  routeRules: { '/**': { headers: securityHeaders } },
   app: {
     head: {
       titleTemplate: '%s · Job Portal Admin',
