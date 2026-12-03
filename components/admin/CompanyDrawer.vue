@@ -34,6 +34,23 @@ async function changed() {
 
 const post = (path: string, body?: Record<string, unknown>) => api(`/admin/companies/${company.value!.id}/${path}`, { method: 'POST', body })
 
+// Manual balance credit/debit (goodwill, corrections). Whole NPR, signed; a note is required and audit-logged.
+const adjustment = reactive({ amount: null as number | null, note: '' })
+watch(() => props.companyId, () => Object.assign(adjustment, { amount: null, note: '' }))
+function adjustWallet() {
+  const amount = Number(adjustment.amount)
+  if (!amount || !adjustment.note.trim()) return
+  const verb = amount > 0 ? `Add NPR ${amount.toLocaleString()} to` : `Remove NPR ${Math.abs(amount).toLocaleString()} from`
+  dialogs.ask({
+    title: `${verb} ${company.value!.name}'s balance?`,
+    description: `Note: ${adjustment.note.trim()}`,
+    danger: amount < 0,
+    success: 'Balance updated',
+    run: () => post('wallet-adjustments', { amount, note: adjustment.note.trim() }),
+    after: async () => { Object.assign(adjustment, { amount: null, note: '' }); await changed() },
+  })
+}
+
 function approve() {
   dialogs.ask({
     title: `Approve ${company.value!.name}?`,
@@ -177,6 +194,22 @@ const verifyBlocked = computed(() => {
           </ul>
           <p v-else class="text-sm text-muted">No recruiters besides the owner.</p>
           <p v-if="company.pending_invitations" class="mt-1 text-[13px] text-muted">{{ company.pending_invitations }} pending {{ company.pending_invitations === 1 ? 'invitation' : 'invitations' }}</p>
+        </section>
+
+        <section v-if="company.wallet">
+          <h3 class="text-h3 mb-2">Balance</h3>
+          <p class="text-sm"><span class="font-medium">{{ formatMoney(company.wallet.balance, 'NPR') }}</span> · {{ company.wallet.unlocks_count }} {{ company.wallet.unlocks_count === 1 ? 'candidate' : 'candidates' }} unlocked</p>
+          <form class="mt-2 flex flex-wrap items-end gap-2" @submit.prevent="adjustWallet">
+            <UFormField label="Adjust (NPR)" hint="Negative to remove"><UInput v-model.number="adjustment.amount" type="number" class="w-32" /></UFormField>
+            <UFormField label="Note" class="min-w-48 flex-1"><UInput v-model="adjustment.note" maxlength="255" placeholder="e.g. Launch credit" class="w-full" /></UFormField>
+            <UButton type="submit" color="neutral" variant="outline" label="Apply" :disabled="!adjustment.amount || !adjustment.note.trim()" />
+          </form>
+          <ul v-if="company.wallet.recent.length" class="mt-3 space-y-1 text-[13px]">
+            <li v-for="t in company.wallet.recent" :key="t.id" class="flex justify-between gap-2">
+              <span class="text-muted">{{ humanize(t.type) }}<template v-if="t.note"> · {{ t.note }}</template><template v-if="t.by"> · {{ t.by }}</template></span>
+              <span :class="t.amount < 0 ? 'text-error' : 'text-success'">{{ t.amount < 0 ? '−' : '+' }}{{ formatMoney(Math.abs(t.amount), 'NPR') }}</span>
+            </li>
+          </ul>
         </section>
 
         <section>

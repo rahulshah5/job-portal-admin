@@ -10,6 +10,7 @@ interface Settings {
   'jobs.default_lifetime_days': number
   'registration.employers_open': boolean
   'banner.message': string | null
+  'unlocks.price': number
 }
 
 const NETWORKS = [
@@ -25,7 +26,7 @@ const toast = useToast()
 const { data, error, refresh } = await useAsyncData('admin-settings', () => api<{ settings: Settings }>('/admin/settings').then(r => r.settings))
 const { refresh: refreshPublic } = usePublicSettings()
 
-const form = reactive({ name: '', support_email: '', social: {} as Record<string, string>, auto_approve: false, lifetime: 30, employers_open: true, banner: '' })
+const form = reactive({ name: '', support_email: '', social: {} as Record<string, string>, auto_approve: false, lifetime: 30, employers_open: true, banner: '', unlock_price: 200 })
 watch(data, (s) => {
   if (!s) return
   Object.assign(form, {
@@ -36,6 +37,7 @@ watch(data, (s) => {
     lifetime: s['jobs.default_lifetime_days'],
     employers_open: s['registration.employers_open'],
     banner: s['banner.message'] ?? '',
+    unlock_price: s['unlocks.price'],
   })
 }, { immediate: true })
 
@@ -87,6 +89,7 @@ async function save() {
           'jobs.default_lifetime_days': Number(form.lifetime),
           'registration.employers_open': form.employers_open,
           'banner.message': form.banner.trim() || null,
+          'unlocks.price': Number(form.unlock_price),
         },
       },
     })
@@ -151,6 +154,9 @@ async function save() {
           <p v-if="err('registration.employers_open')" class="text-[13px] font-medium text-error">{{ err('registration.employers_open') }}</p>
           <UFormField label="Default job lifetime (days)" hint="7–90" description="How long a newly published job stays open when the employer sets no deadline." :error="err('jobs.default_lifetime_days')">
             <UInput v-model.number="form.lifetime" type="number" min="7" max="90" class="w-32" />
+          </UFormField>
+          <UFormField label="Candidate unlock price (NPR)" hint="1–100,000" description="What an employer pays from their balance to see a suggested candidate's name, contact details and CV. Applies to new unlocks." :error="err('unlocks.price')">
+            <UInput v-model.number="form.unlock_price" type="number" min="1" max="100000" class="w-32" />
           </UFormField>
         </div>
       </UCard>

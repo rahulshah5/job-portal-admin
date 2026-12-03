@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AdminPayment, FilterField } from '~/types/admin'
+import { PAYMENT_PURPOSE_LABELS, type AdminPayment, type FilterField } from '~/types/admin'
 
 definePageMeta({ layout: 'admin', middleware: 'auth' })
 useSeoMeta({ title: 'Payments' })
@@ -20,7 +20,7 @@ const table = useDataTable<AdminPayment & SubscriptionRow>(() => view.value === 
 
 const PAYMENT_FILTERS: FilterField[] = [
   { key: 'status', label: 'Status', type: 'select', options: ['pending', 'paid', 'failed', 'refunded'].map(v => ({ label: humanize(v), value: v })) },
-  { key: 'purpose', label: 'Purpose', type: 'select', options: [{ label: 'Subscription', value: 'subscription' }, { label: 'Promotion', value: 'promotion' }] },
+  { key: 'purpose', label: 'Purpose', type: 'select', options: Object.entries(PAYMENT_PURPOSE_LABELS).map(([value, label]) => ({ label, value })) },
   { key: 'company_id', label: 'Company ID', type: 'number' },
   { key: 'from', label: 'From', type: 'date' },
   { key: 'to', label: 'To', type: 'date' },
@@ -97,7 +97,7 @@ const gatewayRef = (p: AdminPayment) => (p.payload as { gateway_ref?: string } |
     >
       <template #cell-created_at="{ row }"><span class="whitespace-nowrap">{{ dateTime(row.created_at) }}</span></template>
       <template #cell-company="{ row }">{{ row.company?.name ?? '—' }}</template>
-      <template #cell-purpose="{ row }">{{ humanize(row.purpose) }}</template>
+      <template #cell-purpose="{ row }">{{ PAYMENT_PURPOSE_LABELS[row.purpose] ?? humanize(row.purpose) }}</template>
       <template #cell-amount="{ row }"><span class="tabular-nums">{{ formatMoney(row.amount, row.currency) }}</span></template>
       <template #cell-status="{ row }"><UBadge :color="statusTone(row.status)" variant="subtle" :label="humanize(row.status)" /></template>
       <template #cell-receipt_no="{ row }">{{ row.receipt_no ?? '—' }}</template>
@@ -114,7 +114,7 @@ const gatewayRef = (p: AdminPayment) => (p.payload as { gateway_ref?: string } |
           <dl class="grid grid-cols-[9rem_1fr] gap-x-4 gap-y-2 text-sm">
             <dt class="text-muted">Status</dt><dd><UBadge :color="statusTone(payment.status)" variant="subtle" :label="humanize(payment.status)" /></dd>
             <dt class="text-muted">Amount</dt><dd>{{ formatMoney(payment.amount, payment.currency) }}</dd>
-            <dt class="text-muted">Purpose</dt><dd>{{ humanize(payment.purpose) }}</dd>
+            <dt class="text-muted">Purpose</dt><dd>{{ PAYMENT_PURPOSE_LABELS[payment.purpose] ?? humanize(payment.purpose) }}</dd>
             <dt class="text-muted">Company</dt><dd>{{ payment.company?.name ?? '—' }}</dd>
             <dt class="text-muted">Paid by</dt><dd>{{ payment.user ? `${payment.user.name} (${payment.user.email})` : '—' }}</dd>
             <dt class="text-muted">Gateway</dt><dd>{{ humanize(payment.gateway) }}</dd>

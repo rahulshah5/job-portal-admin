@@ -51,6 +51,8 @@ export interface AdminCompany {
   /** Invited recruiters (the owner is listed separately). */
   team?: Array<{ id: number; name: string; email: string; status: string }>
   pending_invitations?: number
+  /** Prepaid balance (minor units) for unlocking suggested candidates. */
+  wallet?: { balance: number; unlocks_count: number; recent: Array<{ id: number; type: string; amount: number; balance_after: number; by: string | null; note: string | null; created_at: string | null }> }
 }
 
 export interface AdminJob {
@@ -99,7 +101,7 @@ export interface JobReportRow {
 export interface AdminPayment {
   id: number
   reference: string
-  purpose: 'subscription' | 'promotion'
+  purpose: 'subscription' | 'promotion' | 'wallet_topup'
   gateway: string
   gateway_txn_id: string | null
   amount: number
@@ -177,3 +179,5 @@ export interface AdminPost {
   author: { id: number; name: string }
   updated_at: string | null
 }
+
+export const PAYMENT_PURPOSE_LABELS: Record<string, string> = { subscription: 'Subscription', promotion: 'Promotion', wallet_topup: 'Balance top-up' }
