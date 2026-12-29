@@ -98,6 +98,19 @@ export interface JobReportRow {
   job: { id: number; title: string; slug: string; status: string; company: { id: number; name: string } | null } | null
 }
 
+type ReportPerson = { id: number; name: string; role: 'candidate' | 'employer' | 'admin'; status: string } | null
+
+export interface MessageReportRow {
+  id: number
+  reason: string
+  status: 'open' | 'resolved' | 'dismissed'
+  resolution_note: string | null
+  reviewed_at: string | null
+  created_at: string | null
+  reporter: ReportPerson
+  message: { id: number; body: string; sent_at: string | null; attachments: string[]; sender: ReportPerson } | null
+}
+
 export interface AdminPayment {
   id: number
   reference: string
@@ -116,7 +129,7 @@ export interface AdminPayment {
   subscription?: { id: number; plan: string | null; status: string } | null
 }
 
-export interface PlanLimits { active_jobs: number; featured_jobs: number; recruiters: number; candidate_database: boolean; analytics: boolean }
+export interface PlanLimits { active_jobs: number; featured_jobs: number; recruiters: number; candidate_database: boolean; analytics: boolean; applicant_tools: boolean }
 
 export interface Plan {
   id: number
@@ -146,12 +159,13 @@ export interface AuditEntry {
 export interface AdminDashboard {
   users: { total: number; candidates: number; employers: number; admins: number }
   employers: { verified: number; pending_approval: number }
-  jobs: { total: number; active: number; pending_review: number }
+  jobs: { total: number; active: number; expired: number; pending_review: number }
   applications: { total: number; selected: number }
   revenue: { total: Array<{ currency: string; amount: number }>; this_month: Array<{ currency: string; amount: number }> }
   subscriptions: { active: number }
   pending_approvals: number
   open_reports: number
+  open_message_reports: number
 }
 
 export const PROMOTION_TYPE_LABELS: Record<string, string> = {

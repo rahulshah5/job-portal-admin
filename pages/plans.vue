@@ -18,14 +18,14 @@ const COLUMNS = [
 
 const open = ref(false)
 const editing = ref<Plan | null>(null)
-const form = reactive({ name: '', slug: '', price: '0', interval: 'monthly' as 'monthly' | 'yearly', is_active: true, sort_order: 0, active_jobs: 3, featured_jobs: 0, recruiters: 1, candidate_database: false, analytics: false })
+const form = reactive({ name: '', slug: '', price: '0', interval: 'monthly' as 'monthly' | 'yearly', is_active: true, sort_order: 0, active_jobs: 3, featured_jobs: 0, recruiters: 1, candidate_database: false, analytics: false, applicant_tools: true })
 const errors = ref<Record<string, string[]>>({})
 const formError = ref('')
 const saving = ref(false)
 
 function startCreate() {
   editing.value = null
-  Object.assign(form, { name: '', slug: '', price: '0', interval: 'monthly', is_active: true, sort_order: (plans.value?.length ?? 0) + 1, active_jobs: 3, featured_jobs: 0, recruiters: 1, candidate_database: false, analytics: false })
+  Object.assign(form, { name: '', slug: '', price: '0', interval: 'monthly', is_active: true, sort_order: (plans.value?.length ?? 0) + 1, active_jobs: 3, featured_jobs: 0, recruiters: 1, candidate_database: false, analytics: false, applicant_tools: true })
   errors.value = {}
   formError.value = ''
   open.value = true
@@ -50,7 +50,7 @@ async function save() {
     interval: form.interval,
     is_active: form.is_active,
     sort_order: Number(form.sort_order),
-    limits: { active_jobs: Number(form.active_jobs), featured_jobs: Number(form.featured_jobs), recruiters: Number(form.recruiters), candidate_database: form.candidate_database, analytics: form.analytics },
+    limits: { active_jobs: Number(form.active_jobs), featured_jobs: Number(form.featured_jobs), recruiters: Number(form.recruiters), candidate_database: form.candidate_database, analytics: form.analytics, applicant_tools: form.applicant_tools },
   }
   try {
     if (editing.value) await api(`/admin/plans/${editing.value.id}`, { method: 'PUT', body })
@@ -88,7 +88,7 @@ const jobsLimit = (n: number) => (n === -1 ? 'Unlimited' : String(n))
       </template>
       <template #cell-price_amount="{ row }">{{ formatMoney(row.price_amount, row.currency) }} / {{ row.interval === 'yearly' ? 'year' : 'month' }}</template>
       <template #cell-limits="{ row }">
-        <span class="text-[13px]">{{ jobsLimit(row.limits.active_jobs) }} jobs · {{ row.limits.featured_jobs }} featured · {{ row.limits.recruiters }} recruiters<template v-if="row.limits.candidate_database"> · database</template><template v-if="row.limits.analytics"> · analytics</template></span>
+        <span class="text-[13px]">{{ jobsLimit(row.limits.active_jobs) }} jobs · {{ row.limits.featured_jobs }} featured · {{ row.limits.recruiters }} recruiters<template v-if="row.limits.candidate_database"> · database</template><template v-if="row.limits.analytics"> · analytics</template><template v-if="row.limits.applicant_tools"> · applicant tools</template></span>
       </template>
       <template #cell-is_active="{ row }"><UBadge :color="row.is_active ? 'success' : 'neutral'" variant="subtle" :label="row.is_active ? 'Active' : 'Hidden'" /></template>
       <template #cell-actions="{ row }"><UButton size="sm" color="neutral" variant="outline" label="Edit" :aria-label="`Edit ${row.name}`" @click="startEdit(row)" /></template>
@@ -113,6 +113,7 @@ const jobsLimit = (n: number) => (n === -1 ? 'Unlimited' : String(n))
             <UFormField label="Recruiters" :error="err('limits.recruiters')"><UInput v-model.number="form.recruiters" type="number" min="1" class="w-full" /></UFormField>
             <UCheckbox v-model="form.candidate_database" label="Candidate database" />
             <UCheckbox v-model="form.analytics" label="Analytics" />
+            <UCheckbox v-model="form.applicant_tools" label="Applicant tools" description="Notes, tags, ratings and bulk moves" />
           </fieldset>
           <USwitch v-model="form.is_active" label="Offered to employers" :description="err('is_active')" class="sm:col-span-2" />
         </form>

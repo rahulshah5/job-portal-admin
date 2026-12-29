@@ -6,6 +6,7 @@ export const adminNav: NavItem[] = [
   { label: 'Employers', to: '/employers', icon: 'i-lucide-building-2' },
   { label: 'Jobs', to: '/jobs', icon: 'i-lucide-briefcase' },
   { label: 'Job reports', to: '/job-reports', icon: 'i-lucide-flag' },
+  { label: 'Message reports', to: '/message-reports', icon: 'i-lucide-message-square-warning' },
   { label: 'Applications', to: '/applications', icon: 'i-lucide-send' },
   { label: 'Featured jobs', to: '/featured', icon: 'i-lucide-star' },
   { label: 'Taxonomy', to: '/taxonomy', icon: 'i-lucide-tags' },

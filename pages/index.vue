@@ -34,7 +34,7 @@ const money = (rows: Array<{ currency: string; amount: number }> | undefined) =>
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Total users" :value="stats.users.total" icon="i-lucide-users" :hint="`${stats.users.candidates} candidates · ${stats.users.employers} employers · ${stats.users.admins} admins`" />
           <StatCard label="Verified employers" :value="stats.employers.verified" icon="i-lucide-badge-check" :hint="`${stats.employers.pending_approval} awaiting approval`" />
-          <StatCard label="Active jobs" :value="stats.jobs.active" icon="i-lucide-briefcase" :hint="`${stats.jobs.total} in total · ${stats.jobs.pending_review} pending review`" />
+          <StatCard label="Active jobs" :value="stats.jobs.active" icon="i-lucide-briefcase" :hint="`${stats.jobs.expired} expired · ${stats.jobs.pending_review} pending review · ${stats.jobs.total} in total`" />
           <StatCard label="Applications" :value="stats.applications.total" icon="i-lucide-send" :hint="`${stats.applications.selected} selected`" />
           <StatCard label="Revenue (all time)" :value="money(stats.revenue.total)" icon="i-lucide-banknote" />
           <StatCard label="Revenue this month" :value="money(stats.revenue.this_month)" icon="i-lucide-calendar" />
@@ -92,6 +92,16 @@ const money = (rows: Array<{ currency: string; amount: number }> | undefined) =>
             <p class="text-sm text-muted">{{ stats.open_reports }} {{ stats.open_reports === 1 ? 'report needs' : 'reports need' }} a decision.</p>
           </div>
           <UButton to="/job-reports?status=open" color="neutral" variant="outline" label="Review reports" />
+        </div>
+      </UCard>
+
+      <UCard>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-h3">Open message reports</p>
+            <p class="text-sm text-muted">{{ stats.open_message_reports }} {{ stats.open_message_reports === 1 ? 'report needs' : 'reports need' }} a decision.</p>
+          </div>
+          <UButton to="/message-reports?status=open" color="neutral" variant="outline" label="Review message reports" />
         </div>
       </UCard>
     </template>
